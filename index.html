@@ -12,19 +12,22 @@
 <meta name="apple-mobile-web-app-title" content="Goutos Reports">
 <meta name="theme-color" content="#1f3a5f">
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--ink:#16202c;--mut:#667488;--line:#d9dfe7;--pri:#1f3a5f;--ok:#1f8a4c;--bad:#c0392b;--na:#6b7787;--warn:#b7791f}
-@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#1a222d;--ink:#e8edf3;--mut:#93a1b3;--line:#2b3644;--pri:#6ea0e0;--ok:#3dbb74;--bad:#ef6a5b;--na:#8896a8;--warn:#e0b35a}}
+:root{--bg:#eceef0;--card:#fff;--ink:#1a1e23;--mut:#5f6872;--line:#d6dadf;--pri:#20242a;--bar:#20242a;--accent:#cd3915;--ok:#1f8a4c;--bad:#b4281f;--na:#69727c;--warn:#a96a00}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#1a1d21;--ink:#e8eaed;--mut:#9aa2ac;--line:#2b3036;--pri:#e8eaed;--bar:#1a1d21;--accent:#ef6a44;--ok:#3dbb74;--bad:#ef6a5b;--na:#8b949e;--warn:#e0b35a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-.bar{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
-@media (prefers-color-scheme:dark){.bar{background:#22344d}}
-.bar h1{font-size:18px;margin:0;flex:1;font-weight:650}
-.bar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--accent)}
+.bar h1{font-size:19px;margin:0;flex:1;font-weight:650;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:15px;display:inline-flex;align-items:center;gap:4px}
+.bar .sp{flex:1}
+.bar .saved{font-size:15px;opacity:.75;flex:none}
+.mini{background:#fff;border-radius:9px;padding:3px 8px;height:34px;display:flex;align-items:center;flex:none}
+.mini img{height:24px;width:auto;display:block}
 .bar .saved{font-size:12px;opacity:.8}
-main{max-width:720px;margin:0 auto;padding:12px 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 4px 8px}
+main{max-width:720px;margin:0 auto;padding:8px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+h2{font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--ink);margin:26px 2px 6px}
 label.f{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
 input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 textarea{min-height:44px;resize:vertical}
@@ -54,7 +57,7 @@ textarea{min-height:44px;resize:vertical}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));background:#111c;color:#fff;border-radius:12px;padding:12px 14px;z-index:9;backdrop-filter:blur(6px);font-size:14px}
 .hidden{display:none}
 #lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto}
-#lock .logo{width:min(300px,80vw);margin:0 0 14px}
+#lock .logo{width:min(260px,70vw);margin:0 0 18px}
 #lock .dots{display:flex;gap:12px;height:20px;margin:6px 0 6px}
 #lock .dots i{width:14px;height:14px;border-radius:50%;background:var(--pri)}
 #lock .msg{min-height:22px;color:var(--bad);font-size:14px;margin-bottom:6px;text-align:center}
@@ -66,8 +69,25 @@ textarea{min-height:44px;resize:vertical}
 #lock .shake{animation:shake .35s}
 .logo{background:#fff;border-radius:16px;padding:18px;margin:6px 0 10px;text-align:center;border:1px solid var(--line)}
 .logo img{max-width:240px;width:70%;height:auto}
-.btn.big{display:flex;align-items:center;gap:14px;text-align:left;padding:20px 18px;font-size:19px;margin:12px 0}
-.btn.big .ico{font-size:28px}.btn.big .lbl{flex:1}.btn.big .cnt{font-size:13px;font-weight:500;opacity:.8}
+.tile{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;color:var(--ink);font:inherit;cursor:pointer}
+.tile:active{background:var(--bg)}
+.tile .ic{width:56px;height:56px;border-radius:16px;background:var(--pri);color:var(--card);display:grid;place-items:center;flex:none}
+.tile .tx{flex:1;min-width:0}.tile .nm{display:block;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.tile .sub{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.tile .go{color:var(--mut);flex:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.panel .ph3{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0 0 12px}
+.panel .btn{margin:0}.panel .row .btn{padding:14px 6px;font-size:15px}
+.lst{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.lst button{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
+.lst button:first-child{border-top:0}.lst button:active{background:var(--bg)}.lst .go{margin-left:auto;color:var(--mut)}
+.ibtn{width:44px;height:44px;padding:0!important;justify-content:center}
+.fixed{background:var(--bg);border-radius:12px;padding:6px 12px;margin-top:14px}
+.fixed .fx{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.fixed .fx:first-child{border-top:0}.fixed .fx span{color:var(--mut);flex:0 0 130px}.fixed .fx b{font-weight:600;word-break:break-all}
+.fixed .fx input{flex:1;min-width:0;padding:8px 10px}.fixed .hint{padding:8px 0}
+.lnk{margin-left:auto;background:none;border:0;color:var(--accent);font:inherit;font-weight:600;padding:4px 2px}
+.btn:focus-visible,.tile:focus-visible,.lst button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -123,7 +143,24 @@ const PROJECTS = {
 const REPORT_TYPES = [
   {id:"rmu", name:"RMU (RM6) maintenance", ready:true},
   {id:"cb",  name:"MV panel (CB) maintenance", ready:false}];
+/* ---- RMU fixed data: serial number of every WTG (edit here if a unit is replaced) ---- */
+const RMU_FIXED = {material:"RM6", type:"NE IQI", maker:"Schneider Electric"};
+const RMU_WTGS = {"antia_aa":{"1":"SF-2013-W15-7-0050","2":"SF-2013-W17-2-0191","3":"SF-2013-W17-2-0178","4":"SF-2013-W17-2-0187","5":"SF-2013-W17-2-0180","6":"SF-2013-W17-2-0186","7":"SF-2013-W17-2-0189","8":"SF-2013-W17-2-0190","9":"SF-2013-W17-2-0185","10":"SF-2013-W17-2-0181","11":"SF-2013-W17-2-0176","12":"SF-2013-W17-2-0184","13":"SF-2013-W17-2-0177","14":"SF-2013-W17-2-0194","15":"SF-2013-W15-7-0027","16":"SF-2013-W17-7-0037","17":"SF-2013-W17-7-0035","18":"SF-2013-W17-7-0036","19":"SF-2013-W17-2-0195"},"antia_ab":{"1":"SF-2013-W15-7-0011","2":"SF-2013-W15-7-0009","3":"SF-2013-W15-7-0016","4":"SF-2013-W15-7-0013","5":"SF-2013-W15-7-0018","6":"SF-2013-W15-7-0022","7":"SF-2013-W24-5-0002","8":"SF-2013-W15-7-0020","9":"SF-2013-W15-7-0023","10":"SF-2013-W15-7-0014","11":"SF-2013-W15-3-0065","12":"SF-2013-W15-7-0015","13":"SF-2013-W15-7-0025","14":"SF-2013-W15-7-0026","15":"SF-2013-W15-7-0021","16":"SF-2013-W15-7-0010","17":"SF-2013-W15-7-0024","18":"SF-2013-W15-7-0017","19":"SF-2013-W17-2-0193","20":"SF-2013-W17-7-0031","21":"SF-2013-W15-7-0017"},"antia_b":{"1":"SF-2013-W17-7-0074","2":"SF-2013-W17-7-0018","3":"SF-2013-W17-2-0192","4":"SF-2013-W17-2-0179","5":"SF-2013-W17-2-0183","6":"SF-2013-W17-2-0188","7":"SF-2013-W17-7-0013","8":"SF-2013-W17-7-0025","9":"SF-2013-W17-7-0027","10":"SF-2013-W17-7-0023","11":"SF-2013-W17-7-0028","12":"SF-2013-W17-7-0024","13":"SF-2013-W17-7-0029","14":"SF-2013-W17-7-0033","15":"SF-2013-W17-7-0012","16":"SF-2013-W17-7-0021","17":"SF-2013-W17-7-0032","18":"SF-2013-W17-7-0022","19":"SF-2013-W17-7-0026","20":"SF-2013-W17-7-0030","21":"SF-2013-W17-7-0073"}};
 const nav = {cat:null, project:null};
+const ICONS = {
+  wind:'<circle cx="12" cy="9.5" r="1.5"/><path d="M12 8V2.5M10.7 10.3 6 13M13.3 10.3 18 13M12 11v10.5M9 21.5h6"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  chev:'<path d="M9.5 6l6 6-6 6"/>', back:'<path d="M14.5 6l-6 6 6 6"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  down:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>', up:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/>',
+  trash:'<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  img:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'};
+const icon=(n,sz=24)=>{ const e=document.createElement("span"); e.style.display="inline-flex"; e.innerHTML=`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`; return e; };
+const logoChip=()=>h("span",{class:"mini"},h("img",{src:"logo.png",alt:"Goutos"}));
+const tile=(ic,name,sub,fn)=>h("button",{class:"tile",type:"button",onclick:fn},h("span",{class:"ic"},icon(ic,28)),h("span",{class:"tx"},h("span",{class:"nm"},name),sub?h("span",{class:"sub"},sub):null),h("span",{class:"go"},icon("chev",22)));
+const countTxt=n=>n?`${n} report${n>1?"s":""}`:"No reports yet";
 
 /* ================= storage (IndexedDB) ================= */
 const DB = {
@@ -156,7 +193,7 @@ const uid = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(msg,ms=2600){ const t=h("div",{class:"toast"},msg); document.body.append(t); setTimeout(()=>t.remove(),ms); }
 function b64ToBuf(b64){ const bin=atob(b64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return u.buffer; }
 function newReport(){
-  const data={ farm:pref.get("farm",""), wtg:"", date:todayISO(), tech:pref.get("tech",""), type:pref.get("type","NE IQI"), serial:"" };
+  const data={ farm:pref.get("farm",""), wtg:"", date:todayISO(), tech:pref.get("tech",""), type:RMU_FIXED.type, serial:"" };
   for(const n of Object.keys(ITEM_TEXT).map(Number)){           // defaults: every item Y, except 21 = N/A
     if(n===21){ data["it21"]="NA"; }
     else { data["it"+n]="Y"; if(STD[n]) data["it"+n+"_r"]=STD[n]; } }
@@ -190,7 +227,7 @@ async function buildXlsx(r){
 
   set("C1",FARMS[d.farm]||d.farm);
   const [Y,M,D]=d.date.split("-").map(Number); ws.getCell("G1").value=new Date(Date.UTC(Y,M-1,D)); ws.getCell("G1").numFmt="dd/mm/yyyy";
-  set("D2",COMPANY); set("G2","WTG "+d.wtg); set("E5",d.type); set("H5",d.serial);
+  set("D2",COMPANY); set("G2","WTG "+d.wtg); set("C5",RMU_FIXED.material); set("E5",RMU_FIXED.type); set("F5",RMU_FIXED.maker); set("H5",d.serial);
 
   const grow=(row,text)=>{ const lines=String(text).split("\n").reduce((s,l)=>s+Math.max(1,Math.ceil(l.length/52)),0); const need=Math.max(lines*15+4,20); const r=ws.getRow(row); if(!r.height||r.height<need) r.height=need; };
   for(const n of ITEM_NUMS){ const row=ROW[n], st=d["it"+n]||"";
@@ -325,44 +362,43 @@ const app=$("#app");
 let cur=null, saveTimer=null;
 const projName=()=> (PROJECTS[nav.cat]||[]).find(p=>p.id===nav.project)?.name||"";
 function show(view){ app.innerHTML=""; ({home:viewHome,cat:viewCat,proj:viewProject,form:()=>cur.type==="cr"?viewFormCR():viewForm()}[view])(); window.scrollTo(0,0); }
-function topbar(title,backTo){ app.append(h("div",{class:"bar"},backTo?h("button",{onclick:()=>show(backTo)},"‹ Back"):null,h("h1",{},title))); }
+function topbar(title,backTo){ app.append(h("div",{class:"bar"},backTo?h("button",{onclick:()=>show(backTo),"aria-label":"Back"},icon("back",20),"Back"):null,h("h1",{},title),logoChip())); }
 
 async function viewHome(){
   nav.cat=null; nav.project=null;
+  app.append(h("div",{class:"bar"},logoChip(),h("span",{class:"sp"}),PIN_HASH?h("button",{class:"ibtn",type:"button","aria-label":"Lock now",onclick:()=>lockNow()},icon("lock",22)):null));
   const main=h("main"); app.append(main);
-  main.append(h("div",{class:"logo"},h("img",{src:"logo.png",alt:"Goutos"})));
-  main.append(h("p",{class:"hint",style:"text-align:center;margin:0 0 14px"},"Maintenance reports"));
   const all=await DB.all();
+  main.append(h("div",{style:"height:8px"}));
   for(const c of CATS){
     const n=all.filter(r=>r.cat===c.id).length;
-    main.append(h("button",{class:"btn big",onclick:()=>{nav.cat=c.id;show("cat");}},h("span",{class:"ico"},c.icon),h("span",{class:"lbl"},c.name),h("span",{class:"cnt"},n?`${n} report${n>1?"s":""}`:""))); }
-  main.append(h("h2",{},"Safety & settings"));
-  const set=h("div",{class:"card"}); main.append(set);
-  set.append(h("div",{class:"hint",style:"margin-bottom:8px"},"Reports live only on this device. Export (or back up) at the end of every day — clearing browser data or deleting the app icon erases them."));
-  set.append(h("button",{class:"btn sec",onclick:()=>backup()},"Download backup (.json)"));
-  if(PIN_HASH) set.append(h("button",{class:"btn sec",onclick:()=>lockNow()},"🔒 Lock now"));
+    main.append(tile(c.id==="wind"?"wind":"sun",c.name,countTxt(n),()=>{nav.cat=c.id;show("cat");})); }
   const fi=h("input",{type:"file",accept:".json,application/json",class:"hidden",onchange:e=>e.target.files[0]&&restore(e.target.files[0])});
-  set.append(fi,h("button",{class:"btn sec",onclick:()=>fi.click()},"Restore from backup"));
-  main.append(h("p",{class:"hint",style:"text-align:center;margin-top:24px"},"Reports v3 · works offline"));
+  main.append(h("div",{class:"lst",style:"margin-top:28px"},
+    h("button",{type:"button",onclick:()=>backup()},icon("down",22),"Download backup"),
+    h("button",{type:"button",onclick:()=>fi.click()},icon("up",22),"Restore from backup"),
+    PIN_HASH?h("button",{type:"button",onclick:()=>lockNow()},icon("lock",22),"Lock now"):null),fi);
+  main.append(h("p",{class:"hint",style:"margin:4px 4px 0"},"Reports are stored on this device only. Export or back up at the end of each day: clearing browser data erases them."));
 }
 
 async function viewCat(){
   const cat=CATS.find(c=>c.id===nav.cat); topbar(cat.name,"home");
   const main=h("main"); app.append(main);
   const list=PROJECTS[cat.id]||[]; const all=await DB.all();
+  main.append(h("div",{style:"height:8px"}));
   if(!list.length) main.append(h("div",{class:"card hint"},"No projects here yet. They will appear in this list once added."));
   for(const p of list){
     const n=all.filter(r=>r.project===p.id).length;
-    main.append(h("button",{class:"btn big",onclick:()=>{nav.project=p.id;show("proj");}},h("span",{class:"ico"},"📁"),h("span",{class:"lbl"},p.name),h("span",{class:"cnt"},n?`${n} report${n>1?"s":""}`:""))); }
+    main.append(tile("folder",p.name,countTxt(n),()=>{nav.project=p.id;show("proj");})); }
 }
 
 async function viewProject(){
   topbar(projName(),"cat");
   const main=h("main"); app.append(main);
-  main.append(h("h2",{},"RMU"));
-  main.append(h("button",{class:"btn",onclick:()=>{cur=newReport();show("form");}},"+ New RMU (RM6) report"));
-  main.append(h("h2",{},"Control rooms (CB + DS panels)"));
-  main.append(h("div",{class:"row"},...CR_SCHEMA.map((sc,i)=>h("button",{class:"btn",style:"padding:14px 6px;font-size:15px",onclick:()=>{cur=newCR(i);show("form");}},"+ "+sc.farmName))));
+  main.append(h("div",{class:"panel",style:"margin-top:16px"},h("div",{class:"ph3"},"RMU"),
+    h("button",{class:"btn",onclick:()=>{cur=newReport();show("form");}},"New RMU (RM6) report")));
+  main.append(h("div",{class:"panel"},h("div",{class:"ph3"},"Control rooms"),
+    h("div",{class:"row"},...CR_SCHEMA.map((sc,i)=>h("button",{class:"btn",onclick:()=>{cur=newCR(i);show("form");}},sc.farmName)))));
   main.append(h("h2",{},"Reports"));
   const all=(await DB.all()).filter(r=>r.project===nav.project).sort((a,b)=>b.updated-a.updated);
   const card=h("div",{class:"card"}); main.append(card);
@@ -371,18 +407,18 @@ async function viewProject(){
     const m=missingAny(r).length, d=r.data;
     card.append(h("div",{class:"rep"},
       h("div",{class:"m",onclick:async()=>{cur=await DB.get(r.id);show("form");}},
-        h("b",{},r.type==="cr"?`Control room · ${CR_SCHEMA[d.sheet].farmName}`:`RMU · ${FARMS[d.farm]||"—"} · WTG ${d.wtg||"?"}`),
-        h("span",{},`${fmtDate(d.date)}${d.tech?" · "+d.tech:""}`)),
+        h("b",{},r.type==="cr"?`Control room ${CR_SCHEMA[d.sheet].farmName}`:`RMU, ${FARMS[d.farm]||"—"}, WTG ${d.wtg||"?"}`),
+        h("span",{},`${fmtDate(d.date)}${d.tech?", "+d.tech:""}`)),
       h("span",{class:"tag "+(m?"":"ok")},m?`${m} missing`:"✓ complete"),
       h("button",{class:"btn sec small",onclick:()=>exportOne(r).catch(e=>toast("Export failed: "+e.message))},"Export"),
-      h("button",{class:"btn sec small","aria-label":"Delete",onclick:async()=>{ if(confirm(`Delete this report? This cannot be undone.`)){ await DB.del(r.id); show("proj"); } }},"🗑")));
+      h("button",{class:"btn sec small","aria-label":"Delete",onclick:async()=>{ if(confirm(`Delete this report? This cannot be undone.`)){ await DB.del(r.id); show("proj"); } }},icon("trash",18))));
   }
-  main.append(h("button",{class:"btn sec",onclick:()=>exportAll(nav.project).catch(e=>toast("Export failed: "+e.message))},"Export all complete reports (.zip)"));
+  main.append(h("button",{class:"btn sec",style:"margin-top:14px",onclick:()=>exportAll(nav.project).catch(e=>toast("Export failed: "+e.message))},"Export all complete reports (.zip)"));
 }
 
 /* ================= UI: form ================= */
-function scheduleSave(){ const s=$("#saved"); if(s) s.textContent="saving…"; clearTimeout(saveTimer);
-  saveTimer=setTimeout(async()=>{ cur.updated=Date.now(); await DB.put(cur); const s2=$("#saved"); if(s2) s2.textContent="saved ✓"; },400); }
+function scheduleSave(){ const s=$("#saved"); if(s) s.textContent="…"; clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{ cur.updated=Date.now(); await DB.put(cur); const s2=$("#saved"); if(s2) s2.textContent="✓"; },400); }
 function setVal(k,v){ cur.data[k]=v; if(k==="wtg"){const t=$("#title"); if(t) t.textContent="RMU · WTG "+(v||"?");} if(k==="farm"||k==="tech"||k==="type") pref.set(k,v); scheduleSave(); }
 
 function fText(label,key,o={}){
@@ -430,22 +466,40 @@ function photoBlock(kind,title){
   const lib=h("input",{type:"file",accept:"image/*",multiple:true,class:"hidden","data-src":"files",onchange:onFiles});
   draw();
   return h("div",{},h("label",{class:"f"},title),cam,lib,
-    h("div",{class:"row"},h("button",{type:"button",class:"btn sec small",style:"width:100%",onclick:()=>cam.click()},"📷 Take photo"),
-                          h("button",{type:"button",class:"btn sec small",style:"width:100%",onclick:()=>lib.click()},"🖼 Choose from files")),list);
+    h("div",{class:"row"},h("button",{type:"button",class:"btn sec small",style:"width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px",onclick:()=>cam.click()},icon("cam",20)," Take photo"),
+                          h("button",{type:"button",class:"btn sec small",style:"width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px",onclick:()=>lib.click()},icon("img",20)," Choose from files")),list);
 }
 
+function rmuHeader(){
+  const d=cur.data;
+  const farm=h("select",{}), wtg=h("select",{}), box=h("div",{class:"fixed"});
+  farm.append(h("option",{value:""},"— choose —"),...Object.entries(FARMS).map(([v,l])=>h("option",{value:v},l))); farm.value=d.farm||"";
+  const fillWtg=()=>{ wtg.innerHTML=""; wtg.append(h("option",{value:""},"— choose —"));
+    Object.keys(RMU_WTGS[d.farm]||{}).map(Number).sort((a,b)=>a-b).forEach(n=>wtg.append(h("option",{value:String(n)},"WTG "+n)));
+    wtg.value=d.wtg||""; if(wtg.value!==(d.wtg||"")) wtg.value=""; };
+  const line=(k,v,extra)=>h("div",{class:"fx"},h("span",{},k),h("b",{},v),extra||null);
+  const showFixed=()=>{ box.innerHTML="";
+    if(!d.wtg){ box.append(h("div",{class:"hint"},"Choose the wind farm and the WTG. Serial number and type fill in automatically.")); return; }
+    box.append(line("Material description",RMU_FIXED.material),line("Type",RMU_FIXED.type),line("Manufacturer",RMU_FIXED.maker));
+    const ser=h("b",{},d.serial||"—"); const row=h("div",{class:"fx"},h("span",{},"Serial number"),ser);
+    const ed=h("button",{type:"button",class:"lnk",onclick:()=>{ const inp=h("input",{type:"text",value:d.serial||"",oninput:e=>setVal("serial",e.target.value)}); row.replaceChildren(h("span",{},"Serial number"),inp); inp.focus(); }},"Edit");
+    row.append(ed); box.append(row); };
+  farm.onchange=()=>{ setVal("farm",farm.value); setVal("wtg",""); setVal("serial",""); d.wtg=""; d.serial=""; fillWtg(); showFixed(); const t=$("#title"); if(t) t.textContent="RMU · WTG ?"; };
+  wtg.onchange=()=>{ setVal("wtg",wtg.value); const ser=(RMU_WTGS[d.farm]||{})[wtg.value]||""; setVal("serial",ser); showFixed(); };
+  fillWtg(); showFixed();
+  return h("div",{class:"card"},
+    h("div",{class:"row"},h("div",{},h("label",{class:"f"},"Wind farm"),farm),h("div",{},h("label",{class:"f"},"WTG"),wtg)),
+    fText("Date","date",{type:"date"}), fText("Technician","tech"), box);
+}
 function viewForm(){
   const d=cur.data;
   app.append(h("div",{class:"bar"},
     h("button",{onclick:async()=>{ clearTimeout(saveTimer); cur.updated=Date.now(); await DB.put(cur); nav.cat=cur.cat||nav.cat; nav.project=cur.project||nav.project; show("proj"); }},"‹ Back"),
-    h("h1",{id:"title"},"RMU · WTG "+(d.wtg||"?")), h("span",{class:"saved",id:"saved"},"")));
+    h("h1",{id:"title"},"RMU · WTG "+(d.wtg||"?")), h("span",{class:"saved",id:"saved"},""),logoChip()));
   const main=h("main"); app.append(main);
 
-  main.append(h("h2",{},"Header"));
-  main.append(h("div",{class:"card"},
-    fSelect("Wind farm","farm",FARMS),
-    h("div",{class:"row"},fText("WTG No","wtg",{mode:"numeric"}),fText("Date","date",{type:"date"})),
-    fText("Technician","tech"), h("div",{class:"row"},fText("Type","type"),fText("Serial number","serial",{ph:"SF-2013-W17-7-0018"}))));
+  main.append(h("div",{style:"height:8px"}));
+  main.append(rmuHeader());
 
   main.append(h("h2",{},"A. Works"));
   const A=h("div",{class:"card"}); main.append(A);
@@ -485,9 +539,9 @@ function viewFormCR(){
   const d=cur.data, sc=CR_SCHEMA[d.sheet];
   app.append(h("div",{class:"bar"},
     h("button",{onclick:async()=>{ clearTimeout(saveTimer); cur.updated=Date.now(); await DB.put(cur); nav.cat=cur.cat||nav.cat; nav.project=cur.project||nav.project; show("proj"); }},"‹ Back"),
-    h("h1",{},"Control room · "+sc.farmName), h("span",{class:"saved",id:"saved"},"")));
+    h("h1",{},"Control room · "+sc.farmName), h("span",{class:"saved",id:"saved"},""),logoChip()));
   const main=h("main"); app.append(main);
-  main.append(h("h2",{},"Header"));
+  main.append(h("div",{style:"height:8px"}));
   main.append(h("div",{class:"card"},h("div",{class:"row"},fText("Date","date",{type:"date"}),fText("Technician","tech"))));
   sc.blocks.forEach((b,bi)=>{
     const K=x=>crK(bi,x), nm=b.kind==="CB"?"Circuit breaker (CB)":"Disconnector (DS)";
@@ -524,7 +578,7 @@ function viewFormCR(){
 
 /* ================= PIN lock ================= */
 /* PIN is stored only as a salted hash. Change it with:  python set_pin.py <new pin>   (or "off") */
-const PIN_SALT="bf40f1561a0fc35b"; const PIN_HASH="e64921cbcebe65f0647c33dde221feda7b472a1602667f5dca07a0590d05bc6b";
+const PIN_SALT="506bbb8d24948b9c"; const PIN_HASH="fc4094141a41b96bba28d9fc4a4f1047495551c466381fc0b6bb43f90275e226";
 const AUTO_LOCK_MIN=5, MAX_TRIES=5, WAIT_SEC=30;
 const _P=[]; for(let n=2;_P.length<64;n++) if(_P.every(q=>n%q)) _P.push(n);
 const _K=_P.map(q=>Math.floor((Math.cbrt(q)%1)*4294967296)>>>0), _H0=_P.slice(0,8).map(q=>Math.floor((Math.sqrt(q)%1)*4294967296)>>>0);
